@@ -10,13 +10,9 @@ const Main = () => {
   const handleClick = (buttonCategory) => {
     setcurrentActive(buttonCategory);
 
-    const newArr = myProjects.filter((item) => {
-      const ZZZ = item.category.find((myItem) => {
-        return myItem === buttonCategory;
-      });
-
-      return ZZZ === buttonCategory;
-    });
+    const newArr = myProjects.filter((item) =>
+      item.category.includes(buttonCategory)
+    );
 
     setArr(newArr);
   };
@@ -32,7 +28,7 @@ const Main = () => {
       </div>
 
       <main className="flex" id="projects">
-        <section className="flex  left-section">
+        <section className="flex left-section">
           <button
             onClick={() => {
               setcurrentActive("all");
@@ -44,72 +40,96 @@ const Main = () => {
           </button>
 
           <button
-            onClick={() => {
-              handleClick("css");
-            }}
+            onClick={() => handleClick("css")}
             className={currentActive === "css" ? "active" : null}
           >
-            HTML & CSS
+            HTML &amp; CSS
           </button>
 
           <button
-            onClick={() => {
-              handleClick("js");
-            }}
+            onClick={() => handleClick("js")}
             className={currentActive === "js" ? "active" : null}
           >
             JavaScript
           </button>
+
           <button
-            onClick={() => {
-              handleClick("react");
-            }}
+            onClick={() => handleClick("react")}
             className={currentActive === "react" ? "active" : null}
           >
-            React & Next.js
+            React &amp; Next.js
           </button>
+
           <button
-            onClick={() => {
-              handleClick("php");
-            }}
+            onClick={() => handleClick("php")}
             className={currentActive === "php" ? "active" : null}
           >
-           Php & Laravel
+            PHP &amp; Laravel
           </button>
         </section>
 
-        <section className=" flex right-section">
+        <section className="flex right-section">
           <AnimatePresence>
             {arr.map((item) => {
+              const projectLink = item.liveUrl || item.githubUrl;
+
               return (
                 <motion.article
                   layout
                   initial={{ transform: "scale(0.4)" }}
                   animate={{ transform: "scale(1)" }}
                   transition={{ type: "spring", damping: 8, stiffness: 50 }}
-                  key={item.imgPath}
-                  className="  card"
+                  key={item.projectTitle}
+                  className="card"
                 >
-                  <a href={`${item.liveUrl}`} target="_blank" rel="noopener noreferrer">
-                    <img width={266} src={item.imgPath} alt="" />
-                    </a>
+                  <a
+                    href={projectLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${item.projectTitle}`}
+                  >
+                    <img
+                      width={266}
+                      src={item.imgPath}
+                      alt={item.imageAlt || item.projectTitle}
+                      loading="lazy"
+                    />
+                  </a>
+
                   <div style={{ width: "266px" }} className="box">
                     <h3 className="title">{item.projectTitle}</h3>
-                    <p className="sub-title">
-                      Lorem ipsum dolor sit amet consectetur elit adipisicing .
-                      Ex tempore dolor in, accusantium laudantium accusamus.
-                    </p>
-                
+                    <p className="sub-title">{item.description}</p>
+
                     <div className="flex icons">
                       <div style={{ gap: "11px" }} className="flex">
-                       <a href={ `${item.githubUrl}`} target="_blank" rel="noopener noreferrer"><div className="icon-github"></div> </a>
-                       <a href={ `${item.liveUrl}`} target="_blank" rel="noopener noreferrer">  <div className="icon-link"></div> </a>
-                        
-                      
+                        <a
+                          href={item.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${item.projectTitle} source code on GitHub`}
+                        >
+                          <div className="icon-github"></div>
+                        </a>
+
+                        {item.liveUrl && (
+                          <a
+                            href={item.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${item.projectTitle} live demo`}
+                          >
+                            <div className="icon-link"></div>
+                          </a>
+                        )}
                       </div>
 
-                      <a className="link flex" href={`${item.githubUrl}`} target="_blank" rel="noopener noreferrer">
-                        more
+                      <a
+                        className="link flex"
+                        href={item.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        source code
                         <span
                           style={{ alignSelf: "end" }}
                           className="icon-arrow-right"
