@@ -40,8 +40,10 @@ const Hero = () => {
           development. I enjoy troubleshooting technical issues, understanding
           how computer systems work, and building useful web applications.
           Through hands-on projects, I have worked with technologies such as
-          JavaScript, React, Next.js, PHP, and Laravel. Explore my projects to
-          see how I turn ideas into practical digital solutions.
+          JavaScript, React, Next.js, PHP, and Laravel. I am especially
+          interested in reliable IT systems, practical problem-solving, and
+          building tools that make everyday work easier. Explore my projects
+          to see how I turn ideas into practical digital solutions.
         </p>
 
         <div className="all-icons flex">
