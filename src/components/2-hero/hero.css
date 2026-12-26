@@ -43,11 +43,20 @@ section.hero h1.title {
   color: var(--title);
 }
 
+section.hero p.role-line {
+  color: var(--blue);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: -12px 0 14px;
+}
+
 section.hero p.sub-title {
   color: var(--subtitle);
   font-size: 0.9rem;
   line-height: 1.65rem;
   margin-bottom: 32px;
+  max-width: 720px;
 }
 
 section.hero .all-icons {
