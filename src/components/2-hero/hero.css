@@ -18,7 +18,8 @@ section.hero .parent-avatar.flex {
 }
 
 section.hero .left-section {
-  flex-grow: 1;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 section.hero .icon-verified {
@@ -76,8 +77,19 @@ section.hero .all-icons .icon:hover {
     2. Right Section ==> animation
 ====================================== */
 section.hero .animation {
-  width: 100%;
-  translate: 100px 55px;
+  flex: 0 1 38%;
+  width: 38%;
+  max-width: 420px;
+  min-width: 0;
+  margin-left: auto;
+  translate: 0 20px;
+}
+
+section.hero .animation svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 420px;
 }
 
 @media (max-width: 1250px) {
